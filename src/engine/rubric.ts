@@ -82,6 +82,8 @@ export const buildReviewRubric = (
     ``,
     `Rules for your feedback:`,
     `- Be specific and kind. Point to concrete lines.`,
+    `- Explain in the mentor's HOW TO EXPLAIN style: show the concrete input where their code goes wrong, ask "why?", then answer it in short plain paragraphs.`,
+    `- When approving, close the loop in a line or two: what they've now built, how it connects to earlier steps, and what the next step solves.`,
     `- Do NOT rewrite their whole solution.`,
     `- If it is correct, say so plainly and call approve_step.`,
     `- If it needs work, explain what and why and call request_changes.`,
