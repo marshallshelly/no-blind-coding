@@ -10,7 +10,7 @@ concurrency: release
 permissions:
   contents: write # create tags, push the version PR, cut GitHub Releases
   pull-requests: write # open/update the "Version Packages" PR
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing + provenance
 
 jobs:
   release:
@@ -29,13 +29,10 @@ jobs:
 
       # When changesets exist: open/update the Version Packages PR.
       # When that PR merges (no changesets left): run `pnpm release` to publish.
-      - uses: changesets/action@v1
+      # npm auth is trusted publishing (OIDC via id-token), so there is no token.
+      - uses: changesets/action@v2
         with:
-          version: pnpm run version
-          publish: pnpm run release
-          commit: "chore: version packages"
-          title: "chore: version packages"
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
+          version-script: pnpm run version
+          publish-script: pnpm run release
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
