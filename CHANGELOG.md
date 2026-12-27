@@ -1,5 +1,11 @@
 # no-blind-coding
 
+## 0.5.1
+
+### Patch Changes
+
+- 69ebbcd: Upgrade the MCP SDK to 1.32 and zod to 4.6.
+
 ## 0.5.0
 
 ### Minor Changes
