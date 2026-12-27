@@ -13,7 +13,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { Engine } from "./engine/index.js";
-import { SERVER_INSTRUCTIONS } from "./engine/persona.js";
+import { EXPLAIN_STYLE, SERVER_INSTRUCTIONS } from "./engine/persona.js";
 
 const { version } = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -134,10 +134,15 @@ server.registerTool(
   "current_step",
   {
     title: "Get the active step",
-    description: "Return the step the developer is currently on, or null if the plan is complete.",
+    description:
+      "Return the step the developer is currently on plus howToExplain, the voice to teach it in; or null if the plan is complete. Call this before teaching every step, and follow howToExplain.",
     inputSchema: {},
   },
-  async () => run(() => engine.currentStep()),
+  async () =>
+    run(() => {
+      const step = engine.currentStep();
+      return step && { step, howToExplain: EXPLAIN_STYLE };
+    }),
 );
 
 server.registerTool(
